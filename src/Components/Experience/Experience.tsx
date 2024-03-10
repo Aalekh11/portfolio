@@ -37,9 +37,9 @@ export default function Experience() {
         </motion.div>
         <div className="flex md:w-full flex-col justify-center text-center items-center md:mx-[8rem] text-white text-lg sm:text-2xl md:text-3xl p-8 gap-[1px]">
           <div>
-            Seasoned frontend developer with 2+ years of immersive experience
+            Seasoned frontend developer with 3 years of immersive experience
             in turning code into captivating user experiences. Translating
-            designsinto dynamic web experiences. Proficient in crafting
+            designs into dynamic web experiences. Proficient in crafting
             clean,user-friendly interfaces that merge design with functionality.
           </div>
           <br />

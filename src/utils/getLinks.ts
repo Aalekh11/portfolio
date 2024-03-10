@@ -21,6 +21,6 @@ export const getLinks = () => {
       sourcelink: "https://github.com/Aalekh11/ECommerce-API",
     },
     CVlink:
-      "https://drive.google.com/file/d/1zhXLd6FxKiuwElTAqOhZYb92xF_IvOe4/view?usp=sharing",
+      "https://drive.google.com/file/d/1qKwnAnpkEq8eEQKM6s-vxYSUz1Zrr4Gf/view?usp=sharing",
   };
 };
