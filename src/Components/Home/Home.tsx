@@ -4,28 +4,11 @@ import styles from "../Home/Home.module.css";
 import { getIcon, IconProps } from "utils/getIcon";
 import { motion } from "framer-motion";
 import { downloadFile } from "utils/DownloadFile";
-import { BsDownload } from "react-icons/bs";
 import { getLinks } from "utils/getLinks";
 import Canvas3D from "../Canvas3D/Canvas3D";
 
-const Icon = (props: IconProps) => getIcon({ ...props });
-
 function Home() {
   const links = getLinks();
-
-  const fadeInAnimation = {
-    initial: {
-      opacity: 0,
-      y: 100,
-    },
-    animate: (index: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: 0.05 * index,
-      },
-    }),
-  };
 
   const handleNavigation = useCallback((value: string) => {
     window.open(value);

@@ -1,5 +1,4 @@
 import React from "react";
-import styles from "Components/Experience/Experience.module.css";
 import { HiArrowSmRight } from "react-icons/hi";
 import { motion } from "framer-motion";
 import { Link } from "react-scroll";
