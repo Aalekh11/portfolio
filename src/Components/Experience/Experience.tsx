@@ -21,46 +21,49 @@ export default function Experience() {
   };
 
   return (
-    <>
-      <div id="about" className={styles?.container}>
+    <div id="about" className="mx-4 mt-8 rounded-[32px] border border-white/10 bg-white/[0.03] px-6 py-10 text-white shadow-[0_0_80px_rgba(34,211,238,0.08)] backdrop-blur-xl md:mx-10 lg:mx-16 lg:px-12 lg:py-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div
-          className="md:hidden flex text-center items-center justify-center lg:ml-20 lg:w-[60%] p-5"
+          className="flex items-center justify-center"
           variants={fadeInAnimation}
           initial="initial"
           whileInView="animate"
         >
           <img
-            className="md:w-[140vh] md:h-[47vh] rounded-2xl"
+            className="w-full max-w-md rounded-[24px] border border-white/10 shadow-2xl shadow-cyan-500/10"
             src={User}
-            alt=""
+            alt="Aalekh Karhadkar"
           />
         </motion.div>
-        <div className="flex md:w-full flex-col justify-center text-center items-center md:mx-[8rem] text-white text-lg sm:text-2xl md:text-3xl p-8 gap-[1px]">
-          <div>
-            Seasoned frontend developer with 3 years of immersive experience
-            in turning code into captivating user experiences. Translating
-            designs into dynamic web experiences. Proficient in crafting
-            clean,user-friendly interfaces that merge design with functionality.
+
+        <div className="flex flex-col gap-6">
+          <div className="text-sm uppercase tracking-[0.35em] text-cyan-300">About</div>
+          <div className="text-3xl font-semibold sm:text-4xl">
+            Building full-stack product experiences with strong UI craft and practical delivery focus.
           </div>
-          <br />
-          <div>
-            {" "}
-            Let's collaborate and bring your digital visions to reality.
+          <div className="text-lg leading-8 text-gray-300">
+            I work across frontend and backend, creating polished interfaces while also shaping reliable application logic, APIs, and product-ready workflows. I use AI tools effectively in day-to-day development to accelerate delivery, improve quality, and maximize productivity without compromising craftsmanship.
           </div>
+          <div className="flex flex-wrap gap-3 text-sm text-gray-300">
+            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">React</span>
+            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">TypeScript</span>
+            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Node.js</span>
+            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">AI-assisted development</span>
+          </div>
+          <motion.div
+            variants={fadeInAnimation}
+            initial="initial"
+            whileInView="animate"
+            whileHover={{ scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 400, damping: 10 }}
+          >
+            <Link to="contact" smooth delay={300} className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-3 font-semibold text-white">
+              Let’s connect
+              <HiArrowSmRight />
+            </Link>
+          </motion.div>
         </div>
-        <motion.div
-          variants={fadeInAnimation}
-          initial="initial"
-          whileInView="animate"
-          whileHover={{ scale: 1.1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
-        >
-          <Link to="contact" smooth delay={300} className="bg-blue-600 p-3 cursor-pointer text-white flex items-center justify-center rounded-3xl mb-4 gap-1">
-            Let's Connect
-            <HiArrowSmRight />
-          </Link>
-        </motion.div>
       </div>
-    </>
+    </div>
   );
 }

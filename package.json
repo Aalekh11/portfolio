@@ -11,6 +11,10 @@
     "@types/react": "^18.2.9",
     "@types/react-dom": "^18.2.4",
     "framer-motion": "^10.16.4",
+    "@react-three/fiber": "^8.14.0",
+    "@react-three/drei": "^9.59.2",
+    "three": "^0.166.0",
+    "leva": "^0.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.10.1",
@@ -47,6 +51,7 @@
   },
   "devDependencies": {
     "@types/react-scroll": "^1.8.8",
+    "@types/three": "^0.166.0",
     "tailwindcss": "^3.3.2"
   }
 }
