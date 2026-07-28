@@ -1,7 +1,6 @@
-import React, { useCallback } from "react";
+import { useCallback } from "react";
 import Typewriter from "typewriter-effect";
 import styles from "../Home/Home.module.css";
-import { getIcon, IconProps } from "utils/getIcon";
 import { motion } from "framer-motion";
 import { downloadFile } from "utils/DownloadFile";
 import { getLinks } from "utils/getLinks";
