@@ -1,125 +1,84 @@
 import React, { useMemo } from "react";
-import { BsArrowUpRightCircleFill } from "react-icons/bs";
 import { motion } from "framer-motion";
-import { getLinks } from "utils/getLinks";
-import Portfolio from "../../assets/Portfolio.png";
-import Todo from "../../assets/todo.png"
-import Dashboard from "../../assets/dashboard.png"
-import Node from "../../assets/node.png"
 
 function Works() {
-  const links = getLinks();
-
-  const portfoliodata = useMemo(() => {
+  const experiences = useMemo(() => {
     return [
       {
-        title: "Personal Portfolio",
-        src: Portfolio,
-        techUsed: [
-          "ReactJs",
-          "Typescript",
-          "TailwindCSS",
-          "Framer Motion",
-          "Canva",
-          "React Hooks",
-        ],
-        links: links?.portfolio,
+        title: "Senior Software Engineer",
+        company: "NielsenIQ",
+        period: "Present",
+        summary:
+          "Leading frontend-heavy full-stack product work with a strong focus on modern React architecture, scalable UI systems, and high-impact product delivery. Building experiences that balance performance, clarity, and business value.",
+        highlights: ["React", "Redux", "Java Spring Boot", "Full-stack delivery", "Product engineering"],
       },
       {
-        title: "To Do List",
-        src: Todo,
-        techUsed: ["HTML", "CSS", "Vanilla Javascript"],
-        links: links?.todolist,
+        title: " Software Engineer Analyst",
+        company: "Accenture",
+        period: "Earlier",
+        summary:
+          "Worked as a senior software analyst at Accenture, supporting enterprise delivery across client projects for Changi Airport and Officeworks. Contributed to robust web solutions, stakeholder collaboration, and high-quality implementation across demanding business environments.",
+        highlights: ["Enterprise delivery", "Client collaboration", "Web solutions", "Business-facing systems", "Cross-functional execution"],
       },
       {
-        title: "Generic Dashboard",
-        src: Dashboard,
-        techUsed: [
-          "ReactJs",
-          "Ant Design",
-          "Typescript",
-          "Context API",
-          "Axios",
-          "React Hooks",
-        ],
-        links: links?.dashboard,
-      },
-      {
-        src: Node,
-        title: "REST API Server",
-        techUsed: ["Javascript", "Express JS", "File System", "SQL"],
-        links: links?.RestServer,
+        title: "Associate Software Engineer",
+        company: "Accenture",
+        period: "Start of career",
+        summary:
+          "Started my journey building strong frontend foundations for Shopper Stop, where I contributed to customer-facing web experiences with a sharp focus on usability, maintainability, and collaboration in a fast-paced delivery environment.",
+        highlights: ["Frontend development", "User experience", "Responsive UI", "Cross-functional delivery"],
       },
     ];
-  }, [links]);
+  }, []);
 
   const fadeInAnimation = {
-    initial: {
-      opacity: 0,
-      y: 100,
-    },
+    initial: { opacity: 0, y: 24 },
     animate: (index: number) => ({
       opacity: 1,
       y: 0,
-      transition: {
-        delay: 0.05 * index,
-      },
+      transition: { delay: 0.08 * index },
     }),
   };
 
   return (
-    <div id="works" className="bg-black">
-      <div className="flex items-center justify-center w-screen text-white text-3xl font-bold p-4 my-10">
-        Some things I've built
-      </div>
-      <div className="flex flex-col  items-start justify-center rounded-2xl shadow-2xl bg-black mx-6 md:mx-[5rem] gap-5 p-3">
-        {portfoliodata?.map((item, index) => {
-          return (
+    <div id="works" className="bg-black px-4 py-16 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex flex-col gap-3">
+          <div className="text-sm uppercase tracking-[0.35em] text-cyan-300">Career journey</div>
+          <div className="text-3xl font-semibold text-white sm:text-4xl">A progression shaped by impact, ownership, and product thinking.</div>
+        </div>
+
+        <div className="relative ml-2 border-l border-white/10 md:ml-0">
+          {experiences.map((item, index) => (
             <motion.div
               key={index}
               variants={fadeInAnimation}
               initial="initial"
               whileInView="animate"
               custom={index}
-              className="md:w-full md:h-full items-center justify-center flex flex-col md:flex-row gap-3 rounded-2xl p-4 border-white/[0.2] border-2"
+              className="relative mb-8 pl-8 md:pl-12"
             >
-              <div className="md:w-1/4 border-slate-600 rounded-3xl border-2">
-                <img className="rounded-3xl " alt="" src={item.src} />
-              </div>
-              <div className="md:w-3/4 flex gap-8 items-center justify-center md:items-start md:justify-start md:text-center flex-col">
-                <div className="flex flex-col justify-center gap-2 items-center md:items-start md:justify-start">
-                  <div className="text-[2rem] text-white">{item.title}</div>
-                  <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                    {item?.techUsed?.map((skill, index) => {
-                      return (
-                        <div
-                          key={index}
-                          className="px-5 py-3 rounded-xl border hover:bg-white hover:text-black border-white/[0.4] text-white"
-                        >
-                          {skill}
-                        </div>
-                      );
-                    })}
-                  </div>
+              <div className="absolute left-[-6px] top-2 h-3 w-3 rounded-full border-2 border-cyan-400 bg-black md:left-[-7px]" />
+              <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05]">
+                <div className="mb-2 flex flex-wrap items-center gap-3">
+                  <span className="text-lg font-semibold text-white">{item.title}</span>
+                  <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-sm text-cyan-300">
+                    {item.period}
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-2 ">
-                  <button
-                    onClick={() => window.open(item?.links?.demolink)}
-                    className="px-4 py-1 rounded-xl flex items-center hover:bg-white hover:text-black justify-center gap-1 border border-white text-white"
-                  >
-                    Demo <BsArrowUpRightCircleFill />
-                  </button>
-                  <button
-                    onClick={() => window.open(item?.links?.sourcelink)}
-                    className="px-4 py-1 rounded-xl border border-cyan/[0.1] text-cyan-500"
-                  >
-                    Source
-                  </button>
+                <div className="mb-3 text-lg font-medium text-gray-300">{item.company}</div>
+                <p className="mb-4 max-w-3xl leading-8 text-gray-400">{item.summary}</p>
+                <div className="flex flex-wrap gap-2">
+                  {item.highlights.map((skill, idx) => (
+                    <span key={idx} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300">
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </div>
   );

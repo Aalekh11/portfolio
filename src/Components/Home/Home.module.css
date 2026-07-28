@@ -1,18 +1,18 @@
 .content_wrapper {
-  @apply  flex flex-col items-center text-center justify-center w-screen h-screen bg-white mt-[75px];
+  @apply flex flex-col items-center justify-center w-screen min-h-screen bg-black mt-[75px] relative overflow-hidden;
 }
 
 .purple_animator {
-  @apply absolute top-[15rem] left-[1rem] md:left-[30rem] w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob;
+  @apply absolute top-[12rem] left-[1rem] md:left-[24rem] w-72 h-72 bg-purple-500/25 rounded-full blur-3xl opacity-80 animate-blob;
 }
 
 .yellow_animator {
-  @apply absolute right-[30] md:right-[32rem] w-72 h-72 bg-yellow-200 md:bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob;
+  @apply absolute right-[1rem] md:right-[20rem] w-72 h-72 bg-yellow-400/20 rounded-full blur-3xl opacity-80 animate-blob;
   @layer animation-delay-2000;
 }
 
 .pink_animator {
-  @apply absolute bottom-7 md:bottom-[8rem] w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob;
+  @apply absolute bottom-8 md:bottom-[8rem] w-72 h-72 bg-pink-500/20 rounded-full blur-3xl opacity-80 animate-blob;
   @layer animation-delay-2000;
 }
 
